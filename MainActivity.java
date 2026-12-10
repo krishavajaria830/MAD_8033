@@ -1,10 +1,12 @@
-package com.example.p9simplecalcu;
+package com.example.prg10_11;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.EditText;
+import android.widget.CompoundButton;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ToggleButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,66 +15,33 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
-    EditText num1, num2;
-    TextView result;
+    ToggleButton tb;
+    TextView tbResult;
+    ImageButton imgBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        num1 = findViewById(R.id.num1);
-        num2 = findViewById(R.id.num2);
-        result=findViewById(R.id.txtresult);
-        findViewById(R.id.btnAdd).setOnClickListener(new View.OnClickListener() {
+        tb = findViewById(R.id.toggleButton);
+        tb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Inside click +", Toast.LENGTH_SHORT).show();
-                calculate("+");
-            }
-
-        });
-
-        findViewById(R.id.btnsub).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Inside click +", Toast.LENGTH_SHORT).show();
-                calculate("-");
-            }
-
-        });
-        findViewById(R.id.btnmul).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Inside click +", Toast.LENGTH_SHORT).show();
-                calculate("*");
-            }
-
-        });
-        findViewById(R.id.btndiv).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Inside click +", Toast.LENGTH_SHORT).show();
-                calculate("/");
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                tbResult = findViewById(R.id.txtTBResult);
+                if(isChecked){
+                    tbResult.setText("Result : ON");
+                }else{
+                    tbResult.setText("Result : OFF");
+                }
             }
         });
-        findViewById(R.id.btnmod).setOnClickListener(new View.OnClickListener() {
+        imgBtn = findViewById(R.id.imgBtn);
+        imgBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Inside click +", Toast.LENGTH_SHORT).show();
-                calculate("%");
+                Toast.makeText(MainActivity.this,"image button clicked",Toast.LENGTH_LONG).show();
             }
-        });
-        findViewById(R.id.clear).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                num1.setText("");
-                num2.setText("");
-                result.setText("Result:");
-            }
-
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -80,35 +49,5 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-    }
-
-    private void calculate(String operator){
-        String first=num1.getText().toString().trim();
-        String second=num2.getText().toString().trim();
-
-        double a=Double.parseDouble(first);
-        double b=Double.parseDouble(second);
-        double answer=0;
-
-        switch (operator){
-            case"+":
-                answer=a+b;
-                break;
-            case"-":
-                answer=a-b;
-                break;
-            case"*":
-                answer=a*b;
-                break;
-            case"/":
-                answer=a/b;
-                break;
-            case"%":
-                answer=a%b;
-                break;
-
-        }
-        result.setText("Result:"+answer);
-
     }
 }
